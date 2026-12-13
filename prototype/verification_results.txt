@@ -1,0 +1,13 @@
+CarMarket browser verification | executed 2026-10-29T03:31:58
+PASS: Browse six seeded listings
+PASS: Vehicle detail navigation and fields
+PASS: Favorites save and survive reload
+PASS: Keyword and price filters compose
+PASS: Clear filters resets results
+PASS: Publish new vehicle from required fields
+PASS: Edit a listing owned by active profile
+PASS: Seller dashboard separates demo profiles
+PASS: Deactivate listing removes it from public catalog
+PASS: Listings and favorites persist after reload
+PASS: Mobile viewport renders catalog
+11/11 scenarios passed

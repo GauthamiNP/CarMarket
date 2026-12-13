@@ -1,0 +1,105 @@
+[
+  {
+    "id": 101,
+    "year": 2018,
+    "make": "Honda",
+    "model": "Civic EX",
+    "price": 15900,
+    "miles": 61200,
+    "location": "Jersey City, NJ",
+    "condition": "Good",
+    "description": "Reliable commuter with recent maintenance, backup camera, and clean interior.",
+    "owner": "alex",
+    "color": [
+      "#6aa2df",
+      "#b5d7f9"
+    ],
+    "icon": "🚙",
+    "photo": "/assets/demo-civic.jpg"
+  },
+  {
+    "id": 102,
+    "year": 2020,
+    "make": "Toyota",
+    "model": "Camry SE",
+    "price": 22450,
+    "miles": 38500,
+    "location": "Fort Lee, NJ",
+    "condition": "Excellent",
+    "description": "Well maintained sedan with sport trim, Bluetooth, and automatic transmission.",
+    "owner": "sam",
+    "color": [
+      "#586b85",
+      "#afc8e5"
+    ],
+    "icon": "🚘"
+  },
+  {
+    "id": 103,
+    "year": 2017,
+    "make": "Subaru",
+    "model": "Outback",
+    "price": 16990,
+    "miles": 77200,
+    "location": "Hoboken, NJ",
+    "condition": "Good",
+    "description": "All-wheel drive wagon with roof rails and spacious cargo area.",
+    "owner": "sam",
+    "color": [
+      "#608b8b",
+      "#b2d1c7"
+    ],
+    "icon": "🚗"
+  },
+  {
+    "id": 104,
+    "year": 2021,
+    "make": "Mazda",
+    "model": "CX-5",
+    "price": 24500,
+    "miles": 31700,
+    "location": "Newark, NJ",
+    "condition": "Excellent",
+    "description": "Comfortable crossover with blind spot monitoring and heated seats.",
+    "owner": "alex",
+    "color": [
+      "#9d6b82",
+      "#e7b4cb"
+    ],
+    "icon": "🚙"
+  },
+  {
+    "id": 105,
+    "year": 2019,
+    "make": "Ford",
+    "model": "Mustang EcoBoost",
+    "price": 23900,
+    "miles": 48000,
+    "location": "Brooklyn, NY",
+    "condition": "Good",
+    "description": "Fun coupe with turbo engine, reverse camera, and updated tires.",
+    "owner": "sam",
+    "color": [
+      "#ae8158",
+      "#ebcda5"
+    ],
+    "icon": "🏎️"
+  },
+  {
+    "id": 106,
+    "year": 2016,
+    "make": "Lexus",
+    "model": "ES 350",
+    "price": 18200,
+    "miles": 84900,
+    "location": "Queens, NY",
+    "condition": "Good",
+    "description": "Comfortable V6 sedan with power seats and quiet ride.",
+    "owner": "alex",
+    "color": [
+      "#7f8db6",
+      "#cad2ed"
+    ],
+    "icon": "🚘"
+  }
+]

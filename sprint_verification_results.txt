@@ -1,0 +1,13 @@
+Sprint 3–4 verification | 2026-12-03T10:39:29-05:00
+PASS US18 — Registered, signed in and out, retained identity on reload, and rejected invalid or expired credentials
+PASS US10 — Uploaded a real JPEG as seller and loaded it from SQLite in a separate browser session
+PASS US09 — Inquiry reached Alex and was absent from Sam’s account
+PASS US13 — Seller profile showed the correct public inventory without exposing private account data
+PASS US14 — Used navigation, labeled filters, details and seller form at 390 px without horizontal overflow
+PASS US12 — Owner marked vehicle sold and server rejected subsequent inquiries
+PASS US15 — Submitted a report and rejected a duplicate pending report
+PASS US16 — Moderator removed the listing and it disappeared from public results
+PASS US11 — Sorted by low price, high price, and newest
+PASS US17 — Paged seven results forward and back
+PASS US19 — Verified persisted data and retried an interrupted save without losing form input
+11/11 stories verified
