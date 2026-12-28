@@ -10,7 +10,8 @@ const inventory = [{
     description: 'Reliable commuter with recent maintenance, backup camera, and clean interior.',
     owner: 'alex',
     color: ['#6aa2df', '#b5d7f9'],
-    icon: '🚙'
+    icon: '🚙',
+    photo: 'assets/demo-civic.jpg'
 }, {
     id: 102,
     year: 2020,
@@ -23,7 +24,8 @@ const inventory = [{
     description: 'Well maintained sedan with sport trim, Bluetooth, and automatic transmission.',
     owner: 'sam',
     color: ['#586b85', '#afc8e5'],
-    icon: '🚘'
+    icon: '🚘',
+    photo: 'assets/toyota-camry.jpg'
 }, {
     id: 103,
     year: 2017,
@@ -36,7 +38,8 @@ const inventory = [{
     description: 'All-wheel drive wagon with roof rails and spacious cargo area.',
     owner: 'sam',
     color: ['#608b8b', '#b2d1c7'],
-    icon: '🚗'
+    icon: '🚗',
+    photo: 'assets/subaru-outback.jpg'
 }, {
     id: 104,
     year: 2021,
@@ -49,7 +52,8 @@ const inventory = [{
     description: 'Comfortable crossover with blind spot monitoring and heated seats.',
     owner: 'alex',
     color: ['#9d6b82', '#e7b4cb'],
-    icon: '🚙'
+    icon: '🚙',
+    photo: 'assets/mazda-cx5.jpg'
 }, {
     id: 105,
     year: 2019,
@@ -62,7 +66,8 @@ const inventory = [{
     description: 'Fun coupe with turbo engine, reverse camera, and updated tires.',
     owner: 'sam',
     color: ['#ae8158', '#ebcda5'],
-    icon: '🏎️'
+    icon: '🏎️',
+    photo: 'assets/ford-mustang.jpg'
 }, {
     id: 106,
     year: 2016,
@@ -75,9 +80,10 @@ const inventory = [{
     description: 'Comfortable V6 sedan with power seats and quiet ride.',
     owner: 'alex',
     color: ['#7f8db6', '#cad2ed'],
-    icon: '🚘'
+    icon: '🚘',
+    photo: 'assets/lexus-es350.jpg'
 }];
-const storageKey = 'carmarket-demo-20261028';
+const storageKey = 'carmarket-demo-20261228';
 
 function initial() {
     return {
@@ -126,8 +132,11 @@ function usd(n) {
     return '$' + Number(n).toLocaleString('en-US')
 }
 
-function art(c, cls = '') {
-    return `<div class="car-art ${cls}" style="--a:${c.color[0]};--b:${c.color[1]}"><span class="badge">${c.sold ? "Sold" : h(c.condition)}</span>${c.photo ? `<img src="${h(c.photo)}" alt="${h(vehicleTitle(c))}">` : `<span class="car" aria-hidden="true">${c.icon}</span>`}</div>`
+function art(c) {
+    const picture = c.photo
+        ? `<img src="${h(c.photo)}" alt="${h(vehicleTitle(c))}">`
+        : `<div class="no-photo"><svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 24H5v-8l9-3 8-8h20l9 8 8 3v8h-5M20 24h24M15 13h35M32 5v8"/><circle cx="15" cy="24" r="5"/><circle cx="49" cy="24" r="5"/></svg>No photo yet</div>`;
+    return `<div class="car-art">${picture}${c.sold ? '<span class="badge">Sold</span>' : ''}</div>`
 }
 
 function getCars() {
@@ -173,7 +182,28 @@ function switchUser() {
 }
 
 function card(c) {
-    return `<article class="card">${art(c)}<div class="card-body"><div class="car-title">${h(c.year + ' ' + c.make + ' ' + c.model)}</div><div class="price">${usd(c.price)}</div><div class="meta"><span>◉ ${Number(c.miles).toLocaleString()} mi</span><span>⌖ ${h(c.location)}</span></div><div class="card-foot"><span>Listed by ${h(sellerName(c))}</span><button class="small-btn" onclick="go('detail',${c.id})">View Details →</button></div></div></article>`
+    return `<article class="card">${art(c)}<div class="card-body">
+        <div class="car-title">${h(vehicleTitle(c))}</div>
+        <div class="sub">${Number(c.miles).toLocaleString()} mi · ${h(c.location)}</div>
+        <div class="card-foot"><span class="price">${usd(c.price)}</span><button class="small-btn" aria-label="View details for ${h(vehicleTitle(c))}" onclick="go('detail',${c.id})">View details →</button></div>
+    </div></article>`
+}
+
+function filterSelect(id, label, any, values, format) {
+    const options = values.map(value =>
+        `<option value="${value}" ${String(search[id]) === String(value) ? 'selected' : ''}>${format(value)}</option>`);
+    return `<div class="field"><label for="${id}">${label}</label><select id="${id}"><option value="">${any}</option>${options.join('')}</select></div>`
+}
+
+function filterPanel() {
+    return `<aside class="panel"><h2>Filters</h2><div class="filter-fields">
+        <div class="field"><label for="q">Search make or model</label><input id="q" placeholder="e.g. Toyota Camry" value="${h(search.q)}"></div>
+        ${filterSelect('maxPrice', 'Maximum price', 'Any price', [15000, 20000, 25000, 30000], usd)}
+        ${filterSelect('minYear', 'Minimum year', 'Any year', [2016, 2018, 2020, 2022], String)}
+        ${filterSelect('maxMiles', 'Maximum mileage', 'Any mileage', [40000, 60000, 80000, 100000], x => x.toLocaleString() + ' miles')}
+        ${sortField()}</div>
+        <button class="btn full" onclick="applyFilters()">Apply filters</button>
+        <button class="btn text full" onclick="clearFilters()">Clear filters</button></aside>`
 }
 
 function browse(favs = false) {
@@ -187,8 +217,12 @@ function browse(favs = false) {
     if (!favs) cars = sortListings(cars);
     const total = cars.length;
     if (!favs) cars = pageListings(cars);
-    let panel = favs ? '' : `<aside class="panel"><h3>Find the right car</h3><div class="field"><label for="q">Search make or model</label><input id="q" placeholder="e.g. Toyota Camry" value="${h(search.q)}"></div><div class="field"><label for="maxPrice">Maximum price</label><select id="maxPrice"><option value="">Any price</option>${[15000, 20000, 25000, 30000].map(x => `<option value="${x}" ${String(search.maxPrice) === String(x) ? 'selected' : ''}>${usd(x)}</option>`).join('')}</select></div><div class="field"><label for="minYear">Minimum year</label><select id="minYear"><option value="">Any year</option>${[2016, 2018, 2020, 2022].map(x => `<option ${String(search.minYear) === String(x) ? 'selected' : ''}>${x}</option>`).join('')}</select></div><div class="field"><label for="maxMiles">Maximum mileage</label><select id="maxMiles"><option value="">Any mileage</option>${[40000, 60000, 80000, 100000].map(x => `<option value="${x}" ${String(search.maxMiles) === String(x) ? 'selected' : ''}>${Number(x).toLocaleString()} miles</option>`).join('')}</select></div>${sortField()}<button class="btn full" onclick="applyFilters()">Apply Filters</button><button class="btn ghost full" style="margin-top:9px" onclick="clearFilters()">Clear Filters</button></aside>`;
-    return `<section class="hero"><div><div class="kicker" style="color:#a9ceff">YOUR NEXT DRIVE STARTS HERE</div><h1>Discover cars worth driving.</h1><p>Explore trusted-looking sample listings in our classroom marketplace.</p></div><div class="shape">🚘</div></section><div class="layout ${favs ? 'favorites-layout' : ''}">${panel}<section><div class="header-row"><div><h2>${favs ? 'Saved vehicles' : 'Explore available cars'}</h2><div class="sub">${total} ${total === 1 ? 'vehicle' : 'vehicles'} found · Northeast sample inventory</div></div>${favs ? '<button class="btn secondary" onclick="go(\'browse\')">Browse Cars</button>' : '<span class="pill">● Listings updated</span>'}</div>${cars.length ? `<div class="listing-grid">${cars.map(card).join('')}</div>` : `<div class="empty">No cars match your selection. Try changing your filters or saving a vehicle.</div>`}${favs ? "" : pagination(total)}</section></div>`
+    const heading = `<div class="page-head"><div><h1>${favs ? 'Saved cars' : 'Used cars'}</h1><div class="sub">${total} ${total === 1 ? 'vehicle' : 'vehicles'}</div></div></div>`;
+    const results = cars.length
+        ? `<div class="listing-grid">${cars.map(card).join('')}</div>`
+        : `<div class="empty">${favs ? 'No saved cars yet. Open a listing to save it here.' : 'No cars match these filters.'}</div>`;
+    if (favs) return heading + results;
+    return `${heading}<div class="layout">${filterPanel()}<section aria-label="Results">${results}${pagination(total)}</section></div>`
 }
 
 function applyFilters() {
@@ -214,7 +248,15 @@ function detail(id) {
     let c = state.cars.find(c => c.id === id);
     if (!c || c.active === false) return `<div class="empty">Listing not available.</div>`;
     let saved = getFav().includes(id);
-    return `<div class="toolbar"><button class="btn ghost" onclick="go('browse')">← Back to marketplace</button></div><div class="content-box detail">${art(c)}<div><div class="kicker">VEHICLE OVERVIEW</div><h2 style="font-size:30px;margin:0 0 7px">${h(c.year + ' ' + c.make + ' ' + c.model)}</h2><div class="price" style="font-size:30px">${usd(c.price)}</div><div class="statbar"><div class="stat"><span>Mileage</span><strong>${c.miles.toLocaleString()} mi</strong></div><div class="stat"><span>Model year</span><strong>${c.year}</strong></div><div class="stat"><span>Condition</span><strong>${h(c.condition)}</strong></div></div><p class="muted">⌖ ${h(c.location)} · Seller ${h(sellerName(c))}</p><p style="line-height:1.6">${h(c.description)}</p><button class="btn" onclick="favorite(${c.id})">${saved ? '♥ Remove from Favorites' : '♡ Save to Favorites'}</button>${listingActions(c)}</div></div>`
+    return `<button class="btn text back" onclick="go('browse')">← Back to used cars</button>
+        <div class="content-box detail">${art(c)}<div>
+            <h1>${h(vehicleTitle(c))}</h1>
+            <div class="price">${usd(c.price)}</div>
+            <dl class="statbar"><div><dt>Mileage</dt><dd>${c.miles.toLocaleString()} mi</dd></div><div><dt>Year</dt><dd>${c.year}</dd></div><div><dt>Condition</dt><dd>${h(c.condition)}</dd></div></dl>
+            <p>${h(c.description)}</p>
+            <p class="sub">${h(c.location)} · Seller ${h(sellerName(c))}</p>
+            <div class="listing-actions"><button class="btn ${saved || !c.sold && c.owner !== state.user && remote ? 'secondary' : ''}" onclick="favorite(${c.id})">${saved ? 'Remove from favorites' : 'Save to favorites'}</button>${listingActions(c)}</div>
+        </div></div>`
 }
 
 function favorite(id) {
@@ -241,7 +283,7 @@ function form(editId) {
         condition: 'Good',
         description: ''
     };
-    return `<div class="toolbar"><button class="btn ghost" onclick="go('mine')">← My listings</button></div><div class="content-box" style="max-width:820px;margin:auto"><div class="kicker">SELLER PORTAL</div><h2>${c ? 'Edit vehicle listing' : 'Post a vehicle for sale'}</h2><p class="sub">Provide accurate vehicle details so buyers can find the right fit.</p><form id="vehicleform" onsubmit="submitForm(event,${editId || 'null'})"><div class="two-col"><div class="field"><label for="listing-make">Make</label><input id="listing-make" name="make" required maxlength="40" value="${h(x.make)}" placeholder="Toyota"></div><div class="field"><label for="listing-model">Model</label><input id="listing-model" name="model" required maxlength="50" value="${h(x.model)}" placeholder="Camry LE"></div><div class="field"><label for="listing-year">Year</label><input id="listing-year" name="year" type="number" min="1980" max="2027" required value="${x.year}"></div><div class="field"><label for="listing-price">Price (USD)</label><input id="listing-price" name="price" type="number" min="100" required value="${x.price}" placeholder="18000"></div><div class="field"><label for="listing-miles">Mileage</label><input id="listing-miles" name="miles" type="number" min="0" required value="${x.miles}" placeholder="45000"></div><div class="field"><label for="listing-location">Location</label><input id="listing-location" name="location" required maxlength="70" value="${h(x.location)}" placeholder="Hoboken, NJ"></div><div class="field"><label for="listing-condition">Condition</label><select id="listing-condition" name="condition">${['Excellent', 'Good', 'Fair'].map(y => `<option ${x.condition === y ? 'selected' : ''}>${y}</option>`).join('')}</select></div></div><div class="field"><label for="listing-description">Description</label><textarea id="listing-description" name="description" rows="4" required maxlength="400" placeholder="Service history, features, condition details...">${h(x.description)}</textarea></div>${photoField(x)}<button class="btn" type="submit">${c ? 'Save Changes' : 'Publish Listing'}</button></form></div>`
+    return `<div class="narrow"><button class="btn text back" onclick="go('mine')">← Back to your listings</button><div class="content-box"><div class="page-head"><h1>${c ? 'Edit listing' : 'Post a car'}</h1></div><form id="vehicleform" onsubmit="submitForm(event,${editId || 'null'})"><div class="two-col"><div class="field"><label for="listing-make">Make</label><input id="listing-make" name="make" required maxlength="40" value="${h(x.make)}" placeholder="Toyota"></div><div class="field"><label for="listing-model">Model</label><input id="listing-model" name="model" required maxlength="50" value="${h(x.model)}" placeholder="Camry LE"></div><div class="field"><label for="listing-year">Year</label><input id="listing-year" name="year" type="number" min="1980" max="2027" required value="${x.year}"></div><div class="field"><label for="listing-price">Price (USD)</label><input id="listing-price" name="price" type="number" min="100" required value="${x.price}" placeholder="18000"></div><div class="field"><label for="listing-miles">Mileage</label><input id="listing-miles" name="miles" type="number" min="0" required value="${x.miles}" placeholder="45000"></div><div class="field"><label for="listing-location">Location</label><input id="listing-location" name="location" required maxlength="70" value="${h(x.location)}" placeholder="Hoboken, NJ"></div><div class="field"><label for="listing-condition">Condition</label><select id="listing-condition" name="condition">${['Excellent', 'Good', 'Fair'].map(y => `<option ${x.condition === y ? 'selected' : ''}>${y}</option>`).join('')}</select></div></div><div class="field"><label for="listing-description">Description</label><textarea id="listing-description" name="description" rows="4" required maxlength="400" placeholder="Service history, features, condition details...">${h(x.description)}</textarea></div>${photoField(x)}<button class="btn" type="submit">${c ? 'Save changes' : 'Publish listing'}</button></form></div></div>`
 }
 
 function submitForm(e, id) {
@@ -296,12 +338,31 @@ function deactivate(id) {
 
 function mine() {
     let rows = state.cars.filter(x => x.owner === state.user && x.active !== false);
-    return `<div class="content-box"><div class="header-row"><div><div class="kicker">SELLER DASHBOARD</div><h2>My vehicle listings</h2><div class="sub">Manage the cars posted by ${h(market?.user?.name || (state.user === 'alex' ? 'Alex' : 'Sam'))}.</div></div><button class="btn" onclick="go('create')">+ Add Listing</button></div><div class="divider"></div>${rows.map(c => `<div class="mine-row"><div><strong>${c.year} ${h(c.make)} ${h(c.model)}</strong><div class="sub">${usd(c.price)} · ${c.miles.toLocaleString()} mi · ${h(c.location)}</div></div><div>${soldButton(c)}<button class="btn secondary" onclick="go('edit',${c.id})">Edit</button> <button class="btn danger" onclick="deactivate(${c.id})">Deactivate</button></div></div>`).join('') || '<div class="empty">No active listings. Post your first car to get started.</div>'}</div>`
+    return `<div class="page-head"><div><h1>My listings</h1><div class="sub">Cars posted by ${h(market?.user?.name || (state.user === 'alex' ? 'Alex' : 'Sam'))}</div></div></div>
+        ${rows.length ? `<div class="content-box listings">${rows.map(c => `<div class="mine-row"><div><strong>${h(vehicleTitle(c))}</strong><div class="sub">${usd(c.price)} · ${c.miles.toLocaleString()} mi · ${h(c.location)}</div></div>
+            <div class="listing-actions">${soldButton(c)}<button class="btn secondary" onclick="go('edit',${c.id})">Edit</button><button class="btn danger" onclick="deactivate(${c.id})">Deactivate</button></div></div>`).join('')}</div>`
+        : '<div class="empty">You have no active listings.</div>'}`
+}
+
+// Sample photos from Wikimedia Commons. The licenses require these credits.
+const photoCredits = [
+    ['Honda Civic EX', 'SsmIntrigue', 'https://commons.wikimedia.org/wiki/File:2018_Honda_Civic_EX,_Front_Left,_05-09-2021.jpg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'],
+    ['Toyota Camry SE', 'Alexander-93', 'https://commons.wikimedia.org/wiki/File:Toyota_Camry_SE_P4160499.jpg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'],
+    ['Subaru Outback', 'RL GNZLZ from Chile', 'https://commons.wikimedia.org/wiki/File:Subaru_Outback_3.6R_Premium_2017_(25960903457).jpg', 'CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0'],
+    ['Mazda CX-5', 'Calreyn88', 'https://commons.wikimedia.org/wiki/File:2021_Mazda_CX-5_Sport_Black_Auto.jpg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'],
+    ['Ford Mustang EcoBoost', 'Chanokchon', 'https://commons.wikimedia.org/wiki/File:2018_Ford_Mustang_2.3L_EcoBoost_Coupe_Performance_Pack.jpg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'],
+    ['Lexus ES 350', 'Ethan Llamas', 'https://commons.wikimedia.org/wiki/File:Lexus_ES_350_2016.jpg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0']
+];
+
+function creditsView() {
+    return panel('Photo credits', `<p>These sample photos come from Wikimedia Commons. They were resized, and listings may show them cropped.</p>
+        ${photoCredits.map(([car, author, source, license, licenseUrl]) => `<div class="entry"><strong>${car}</strong>
+            <div class="sub"><a href="${source}">Photo</a> by ${author}, <a href="${licenseUrl}">${license}</a></div></div>`).join('')}`)
 }
 
 function render() {
     let app = document.getElementById('app');
-    app.innerHTML = page === 'browse' ? browse() : page === 'favorites' ? browse(true) : page === 'detail' ? detail(window.selected) : page === 'create' ? form(null) : page === 'edit' ? form(window.selected) : page === 'mine' ? mine() : sprintView()
+    app.innerHTML = page === 'browse' ? browse() : page === 'favorites' ? browse(true) : page === 'detail' ? detail(window.selected) : page === 'create' ? form(null) : page === 'edit' ? form(window.selected) : page === 'mine' ? mine() : page === 'credits' ? creditsView() : sprintView()
 }
 
 function resetDemo() {

@@ -15,6 +15,7 @@
       "#b5d7f9"
     ],
     "icon": "🚙",
+    "photo": "/assets/demo-civic.jpg",
     "photo": "/assets/demo-civic.jpg"
   },
   {
@@ -32,7 +33,8 @@
       "#586b85",
       "#afc8e5"
     ],
-    "icon": "🚘"
+    "icon": "🚘",
+    "photo": "/assets/toyota-camry.jpg"
   },
   {
     "id": 103,
@@ -49,7 +51,8 @@
       "#608b8b",
       "#b2d1c7"
     ],
-    "icon": "🚗"
+    "icon": "🚗",
+    "photo": "/assets/subaru-outback.jpg"
   },
   {
     "id": 104,
@@ -66,7 +69,8 @@
       "#9d6b82",
       "#e7b4cb"
     ],
-    "icon": "🚙"
+    "icon": "🚙",
+    "photo": "/assets/mazda-cx5.jpg"
   },
   {
     "id": 105,
@@ -83,7 +87,8 @@
       "#ae8158",
       "#ebcda5"
     ],
-    "icon": "🏎️"
+    "icon": "🏎️",
+    "photo": "/assets/ford-mustang.jpg"
   },
   {
     "id": 106,
@@ -100,6 +105,7 @@
       "#7f8db6",
       "#cad2ed"
     ],
-    "icon": "🚘"
+    "icon": "🚘",
+    "photo": "/assets/lexus-es350.jpg"
   }
 ]

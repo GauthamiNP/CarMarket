@@ -190,8 +190,9 @@ class Handler(BaseHTTPRequestHandler):
         static = {'/': ('index.html', 'text/html; charset=utf-8'),
                   '/index.html': ('index.html', 'text/html; charset=utf-8'),
                   '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
-                  '/assets/demo-civic.jpg': ('assets/demo-civic.jpg', 'image/jpeg'),
                   '/sprints.js': ('sprints.js', 'text/javascript; charset=utf-8')}
+        if re.fullmatch(r'/assets/[a-z0-9-]+\.jpg', path) and (ROOT / path[1:]).is_file():
+            static[path] = (path[1:], 'image/jpeg')
         if path in static:
             file, mime = static[path]
             self.send_data((ROOT / file).read_bytes(), content_type=mime)
