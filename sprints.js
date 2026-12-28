@@ -29,6 +29,8 @@ function updateNavigation() {
     document.querySelector('#identity').textContent = remote
         ? (market.user?.name || 'Sign in')
         : 'Demo ' + (state.user === 'alex' ? 'Seller: Alex' : 'Buyer: Sam');
+    document.querySelector('#mineNav').hidden = remote && !market.user;
+    document.querySelector('#registerNav').hidden = !remote || Boolean(market.user);
     document.querySelector('#inboxNav').hidden = !market?.user;
     document.querySelector('#moderationNav').hidden = market?.user?.role !== 'admin';
 }
@@ -103,7 +105,7 @@ function pagination(total) {
 function changePage(step) {
     resultPage += step;
     redraw();
-    document.querySelector('.header-row')?.scrollIntoView({ block: 'start' });
+    document.querySelector('.page-head')?.scrollIntoView({ block: 'start' });
     document.querySelector('.pagination button:not(:disabled)')?.focus({ preventScroll: true });
 }
 
@@ -113,18 +115,16 @@ function errorField() {
 
 function listingActions(car) {
     if (!remote) return '<p class="hint">Run python3 server.py to sign in, contact sellers, and report listings.</p>';
-    const buttons = [`<button class="btn secondary" onclick="go('seller',${car.id})">Seller Profile</button>`];
-    if (car.owner !== state.user) {
-        if (!car.sold) buttons.push(`<button class="btn" onclick="go('inquire',${car.id})">Contact Seller</button>`);
-        buttons.push(`<button class="btn ghost" onclick="go('report',${car.id})">Report Listing</button>`);
-    }
-    return `<div class="listing-actions">${buttons.join('')}</div>`;
+    const other = car.owner !== state.user;
+    return `${other && !car.sold ? `<button class="btn" onclick="go('inquire',${car.id})">Contact seller</button>` : ''}
+        <button class="btn text" onclick="go('seller',${car.id})">Seller profile</button>
+        ${other ? `<button class="btn text" onclick="go('report',${car.id})">Report listing</button>` : ''}`;
 }
 
 function soldButton(car) {
     if (!remote) return '';
-    if (car.sold) return '<span class="pill">Sold</span> ';
-    return `<button class="btn secondary" onclick="action('sold', { id: ${car.id} }, 'Listing marked sold')">Mark as Sold</button> `;
+    if (car.sold) return '<span class="badge">Sold</span>';
+    return `<button class="btn secondary" onclick="action('sold', { id: ${car.id} }, 'Listing marked sold')">Mark as sold</button>`;
 }
 
 function photoField(car) {
@@ -186,7 +186,7 @@ async function saveListing(form, id) {
 }
 
 function panel(title, content) {
-    return `<section class="content-box sprint-panel"><h1>${title}</h1>${content}</section>`;
+    return `<section class="content-box narrow"><h1>${title}</h1>${content}</section>`;
 }
 
 function authView(register) {
@@ -196,8 +196,8 @@ function authView(register) {
             <div class="field"><label for="username">Username</label><input id="username" name="username" required minlength="3" maxlength="32" autocomplete="username"></div>
             <div class="field"><label for="password">Password</label><input type="password" id="password"
                 name="password" required minlength="${register ? 12 : 1}" maxlength="128" autocomplete="${register ? 'new-password' : 'current-password'}"></div>
-            <button class="btn" type="submit">${register ? 'Create Account' : 'Sign In'}</button>
-            <button class="btn ghost" type="button" onclick="go('${register ? 'login' : 'register'}')">${register ? 'Back to sign in' : 'Create Account'}</button>
+            <button class="btn" type="submit">${register ? 'Create account' : 'Sign in'}</button>
+            <button class="btn text" type="button" onclick="go('${register ? 'login' : 'register'}')">${register ? 'Back to sign in' : 'Create account'}</button>
             ${errorField()}
         </form>`);
 }
@@ -234,8 +234,8 @@ function communicationView(car, reporting) {
         <form onsubmit="sendCommunication(event, ${car.id}, ${reporting})">
             <div class="field"><label for="communication">${reporting ? 'Why are you reporting this listing?' : 'Message to seller'}</label>
                 <textarea name="${name}" id="communication" rows="5" required maxlength="500"></textarea></div>
-            <button class="btn" type="submit">${reporting ? 'Submit Report' : 'Send Inquiry'}</button>
-            <button class="btn ghost" type="button" onclick="go('detail',${car.id})">Cancel</button>
+            <button class="btn" type="submit">${reporting ? 'Submit report' : 'Send inquiry'}</button>
+            <button class="btn text" type="button" onclick="go('detail',${car.id})">Cancel</button>
             ${errorField()}
         </form>`);
 }
@@ -253,7 +253,7 @@ function inbox() {
     const items = [...market.inquiries].reverse().map(item => {
         const received = item.seller === state.user;
         const other = market.profiles[received ? item.buyer : item.seller];
-        return `<article><h2>${h(item.title)}</h2><div class="sub">${received ? 'Received from' : 'Sent to'} ${h(other)}</div>
+        return `<article class="entry"><h2>${h(item.title)}</h2><div class="sub">${received ? 'Received from' : 'Sent to'} ${h(other)}</div>
             <p>${h(item.message)}</p></article>`;
     });
     return panel('Seller inquiries', items.join('') || '<p>No inquiries yet.</p>');
@@ -261,26 +261,26 @@ function inbox() {
 
 function moderation() {
     if (market.user?.role !== 'admin') return panel('Moderator access required', '');
-    const reports = [...market.reports].reverse().map(report => `<article>
+    const reports = [...market.reports].reverse().map(report => `<article class="entry">
         <h2>${h(report.title)}</h2><div class="sub">${h(report.status)} · Reported by ${h(market.profiles[report.buyer])}</div>
         <p>${h(report.reason)}</p>
-        ${report.status === 'Pending' ? `<button class="btn secondary" onclick="action('moderate', {report: '${report.id}', decision: 'Dismissed'}, 'Report dismissed')">Dismiss Report</button>
-        <button class="btn danger" onclick="action('moderate', {report: '${report.id}', decision: 'Removed'}, 'Listing removed')">Remove Listing</button>` : ''}
+        ${report.status === 'Pending' ? `<button class="btn secondary" onclick="action('moderate', {report: '${report.id}', decision: 'Dismissed'}, 'Report dismissed')">Dismiss report</button>
+        <button class="btn danger" onclick="action('moderate', {report: '${report.id}', decision: 'Removed'}, 'Listing removed')">Remove listing</button>` : ''}
     </article>`);
     return panel('Moderation queue', reports.join('') || '<p>No reports yet.</p>');
 }
 
 function sprintView() {
     if (page === 'login' || page === 'register') return authView(page === 'register');
-    if (page === 'account') return panel(h(market.user.name), '<button class="btn secondary" onclick="logout()">Sign Out</button>');
+    if (page === 'account') return panel(h(market.user.name), '<button class="btn secondary" onclick="logout()">Sign out</button>');
     if (page === 'inbox') return inbox();
     if (page === 'moderate') return moderation();
     const car = getCars().find(item => item.id === window.selected);
     if (!car) return panel('Listing unavailable', '');
     if (page === 'seller') {
         const listings = getCars().filter(item => item.owner === car.owner && !item.sold);
-        return panel(h(sellerName(car)), `<p>${listings.length} available ${listings.length === 1 ? 'vehicle' : 'vehicles'}</p>
-            <div class="listing-grid">${listings.map(card).join('')}</div>`);
+        return `<div class="page-head"><div><h1>${h(sellerName(car))}</h1><div class="sub">${listings.length} available ${listings.length === 1 ? 'vehicle' : 'vehicles'}</div></div></div>
+            <div class="listing-grid">${listings.map(card).join('')}</div>`;
     }
     return communicationView(car, page === 'report');
 }

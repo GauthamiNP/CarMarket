@@ -31,7 +31,7 @@ def login(page, url, user):
     page.get_by_label('Username').fill(user)
     page.get_by_label('Password').fill(PASSWORD)
     page.locator('form button[type=submit]').click()
-    expect(page.get_by_role('heading', name='Explore available cars')).to_be_visible()
+    expect(page.get_by_role('heading', name='Used cars')).to_be_visible()
 
 
 def detail(page, model):
@@ -42,7 +42,7 @@ def verify(browser, url, database):
     buyer = browser.new_page(viewport={'width': 1280, 'height': 900})
     buyer.goto(url)
     buyer.get_by_role('button', name='Sign in', exact=True).click()
-    buyer.get_by_role('button', name='Create Account').click()
+    buyer.get_by_role('button', name='Create account').first.click()
     buyer.get_by_label('Display name').fill('Jordan')
     buyer.get_by_label('Username').fill('jordan')
     buyer.get_by_label('Password').fill(PASSWORD)
@@ -122,7 +122,7 @@ def verify(browser, url, database):
 
     buyer.set_viewport_size({'width': 390, 'height': 844})
     buyer.get_by_role('button', name='Browse Cars', exact=True).click()
-    expect(buyer.get_by_role('heading', name='Explore available cars')).to_be_visible()
+    expect(buyer.get_by_role('heading', name='Used cars')).to_be_visible()
     assert buyer.evaluate('document.documentElement.scrollWidth <= innerWidth')
     buyer.get_by_label('Search make or model').fill('Honda')
     buyer.get_by_role('button', name='Apply Filters').click()

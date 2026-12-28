@@ -100,7 +100,7 @@ CarMarket/
 ├── app.js                          # Catalog, search, filters and seller dashboard
 ├── sprints.js                      # Accounts, inquiries, photo uploads, reports and moderation
 ├── inventory.json                  # Sample cars loaded on first run
-├── assets/                         # Sample car photo
+├── assets/                         # Sample car photos
 ├── screenshots/                    # Screenshots from the automated test runs
 ├── verify_prototype.py             # Browser tests for the core features
 ├── verify_sprints.py               # Browser tests for accounts, inquiries, photos and moderation
@@ -147,6 +147,13 @@ CarMarket is a class project, not a live marketplace. The server runs on your ow
 
 SSW 555, Group 8, Stevens Institute of Technology, Fall 2026.
 
-## 📷 Credits
+## 📷 Photo credits
 
-The sample car photo is by SsmIntrigue via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2018_Honda_Civic_EX,_Front_Left,_05-09-2021.jpg), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It has been resized for the demo.
+These sample photos come from Wikimedia Commons. They were resized, and listings may show them cropped.
+
+- Honda Civic EX: [photo](https://commons.wikimedia.org/wiki/File:2018_Honda_Civic_EX,_Front_Left,_05-09-2021.jpg) by SsmIntrigue, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Toyota Camry SE: [photo](https://commons.wikimedia.org/wiki/File:Toyota_Camry_SE_P4160499.jpg) by Alexander-93, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Subaru Outback: [photo](https://commons.wikimedia.org/wiki/File:Subaru_Outback_3.6R_Premium_2017_(25960903457).jpg) by RL GNZLZ from Chile, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- Mazda CX-5: [photo](https://commons.wikimedia.org/wiki/File:2021_Mazda_CX-5_Sport_Black_Auto.jpg) by Calreyn88, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Ford Mustang EcoBoost: [photo](https://commons.wikimedia.org/wiki/File:2018_Ford_Mustang_2.3L_EcoBoost_Coupe_Performance_Pack.jpg) by Chanokchon, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- Lexus ES 350: [photo](https://commons.wikimedia.org/wiki/File:Lexus_ES_350_2016.jpg) by Ethan Llamas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)

@@ -15,7 +15,7 @@ with sync_playwright() as p:
  page.goto((Path(__file__).parent/'index.html').resolve().as_uri())
  def restore():
   page.reload()
- def browse(): assert page.get_by_text('Explore available cars').is_visible() and page.locator('article.card').count()==6
+ def browse(): assert page.get_by_role('heading',name='Used cars').is_visible() and page.locator('article.card').count()==6
  check('Browse six seeded listings',browse)
  page.screenshot(path=str(out/'01_browse_marketplace.png'),full_page=True)
  def detail():
@@ -63,7 +63,7 @@ with sync_playwright() as p:
  check('Edit a listing owned by active profile',edit)
  def owner():
   page.get_by_role('button',name='Demo Seller: Alex').click()
-  assert page.get_by_text('Manage the cars posted by Sam.').is_visible()
+  assert page.get_by_text('Cars posted by Sam').is_visible()
   assert page.get_by_text('2022 Hyundai Elantra SEL').count()==0
  check('Seller dashboard separates demo profiles',owner)
  def switchback():
