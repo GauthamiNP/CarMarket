@@ -267,6 +267,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     initialize()
-    port = int(os.environ.get('CARMARKET_PORT', 8765))
-    print(f'CarMarket running at http://127.0.0.1:{port}', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()
+    host = os.environ.get('CARMARKET_HOST', '127.0.0.1')
+    # Hosting platforms such as Render assign the port through PORT.
+    port = int(os.environ.get('CARMARKET_PORT') or os.environ.get('PORT') or 8765)
+    print(f'CarMarket running at http://{host}:{port}', flush=True)
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
