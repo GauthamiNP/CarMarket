@@ -4,7 +4,19 @@
 
 CarMarket lets buyers browse, search and save used cars and message sellers. Sellers can post listings with photos, keep them up to date and mark cars as sold. Moderators review listings that buyers report. The site is plain HTML, CSS and JavaScript backed by a small Python server and a SQLite database. The server uses only the Python standard library, so there's nothing to install to run it.
 
+**[Open the live demo](https://carmarket-demo.onrender.com)** and sign in with one of the [demo accounts](#demo-accounts). The first visit can take about a minute to load, because the free hosting sleeps when nobody is using it.
+
 ![Browse marketplace](screenshots/01_browse_marketplace.png)
+
+## 📱 On a phone
+
+The same site works in a phone browser. Here, a buyer searches for a car, saves one and messages the seller. The seller then reads the message and marks the car as sold.
+
+<p align="center">
+  <a href="media/phone-demo.mp4"><img src="media/phone-demo.gif" width="300" alt="CarMarket used at phone size: browsing and filtering cars, saving a Honda Civic, messaging the seller, and marking the car as sold"></a>
+</p>
+
+<p align="center"><a href="media/phone-demo.mp4">Watch the full-quality video</a> (54 seconds)</p>
 
 ---
 
@@ -17,7 +29,7 @@ CarMarket lets buyers browse, search and save used cars and message sellers. Sel
 | **Buyers** | Save favorites, contact sellers through in-app inquiries, view seller profiles and report suspicious listings |
 | **Accounts** | Register, sign in and sign out. Each user can only change their own listings, and the server enforces this |
 | **Moderation** | A moderator account reviews reported listings and can dismiss a report or remove the listing |
-| **Mobile** | Navigation, filters, listing details and the seller form all work at phone width |
+| **Phones** | Navigation, filters, listing details and the seller form all fit a phone screen |
 
 ## 🛠 Built with
 
@@ -66,7 +78,7 @@ All of these accounts use the password **`CarMarketDemo26!`**. You can also regi
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GauthamiNP/CarMarket)
 
-[`render.yaml`](render.yaml) describes a free Render web service. Its storage is temporary, so the site goes back to the sample cars and demo accounts whenever the service restarts. The demo passwords above are public, so don't enter real personal information.
+The live demo runs on Render's free plan, set up by [`render.yaml`](render.yaml). To host your own copy, use the button above. Storage is temporary, so the site goes back to the sample cars and demo accounts whenever the service restarts. The demo passwords above are public, so don't enter real personal information.
 
 ### Without a server
 
@@ -74,9 +86,9 @@ You can also open `index.html` directly in a browser. It then runs entirely in t
 
 ## 🎬 Try it out
 
-1. **Message a seller:** sign in as **sam**, open Alex's Honda Civic, save it to favorites and click **Contact Seller**. In a second window, sign in as **alex** and open **Inquiries**.
-2. **Add a photo:** as alex, edit the Civic in **My Listings** and upload [`assets/demo-civic.jpg`](assets/demo-civic.jpg). Refresh Sam's window to see it.
-3. **Seller profiles and sorting:** as sam, open **Seller Profile** and try the sort options. Post a few more cars to see the pages of results.
+1. **Message a seller:** sign in as **sam**, open Alex's Honda Civic, save it to favorites and click **Contact seller**. In a second window, sign in as **alex** and open **Inquiries**.
+2. **Change a photo:** as alex, edit the Civic in **My Listings** and upload another car photo. Refresh Sam's window to see it.
+3. **Seller profiles and sorting:** as sam, open a car, choose **Seller profile**, then go back to **Browse Cars** and try the sort options. Post a few more cars to see the pages of results.
 4. **Mark as sold:** as alex, mark the Civic sold. It leaves the search results but stays in Sam's favorites labeled **Sold**, and new inquiries are blocked.
 5. **Moderation:** as sam, report a listing. Then sign in as **moderator**, open **Moderation**, and dismiss the report or remove the listing.
 
@@ -101,6 +113,7 @@ CarMarket/
 ├── sprints.js                      # Accounts, inquiries, photo uploads, reports and moderation
 ├── inventory.json                  # Sample cars loaded on first run
 ├── assets/                         # Sample car photos
+├── media/                          # Phone demo video and its preview
 ├── screenshots/                    # Screenshots from the automated test runs
 ├── verify_prototype.py             # Browser tests for the core features
 ├── verify_sprints.py               # Browser tests for accounts, inquiries, photos and moderation
@@ -141,7 +154,7 @@ The `prototype/` folder holds the first version of CarMarket from Sprints 1–2.
 
 ## ⚠️ Limitations
 
-CarMarket is a class project, not a live marketplace. The server runs on your own computer over plain HTTP, the cars are sample data, and the demo accounts share one password. Inquiries only appear in the in-app inbox and are not sent by email.
+CarMarket is a class project, not a live marketplace. The cars are sample data, the demo accounts share one public password, and the live demo erases anything visitors add whenever it sleeps or restarts. When you run the server on your own computer, it uses plain HTTP. Inquiries only appear in the in-app inbox and are not sent by email.
 
 ## 👥 Team
 
