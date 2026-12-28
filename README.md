@@ -57,9 +57,16 @@ All of these accounts use the password **`CarMarketDemo26!`**. You can also regi
 
 | Environment variable | What it does | Default |
 | --- | --- | --- |
-| `CARMARKET_PORT` | The port the server listens on | `8765` |
+| `CARMARKET_HOST` | The address the server listens on. Use `0.0.0.0` when hosting it | `127.0.0.1` |
+| `CARMARKET_PORT` | The port the server listens on. Falls back to `PORT`, which hosting platforms set | `8765` |
 | `CARMARKET_DB` | The database file. Point it at a new path to start with a fresh demo | `carmarket.sqlite3` |
 | `CARMARKET_SECURE_COOKIE` | Set to `1` to add the `Secure` flag to the session cookie | off |
+
+### Deploy the demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GauthamiNP/CarMarket)
+
+[`render.yaml`](render.yaml) describes a free Render web service. Its storage is temporary, so the site goes back to the sample cars and demo accounts whenever the service restarts. The demo passwords above are public, so don't enter real personal information.
 
 ### Without a server
 
@@ -88,6 +95,7 @@ You can also open `index.html` directly in a browser. It then runs entirely in t
 ```
 CarMarket/
 ├── server.py                       # Web server, JSON API, sign-in and SQLite storage
+├── render.yaml                     # Hosting settings for the public demo
 ├── index.html                      # Page layout and styles
 ├── app.js                          # Catalog, search, filters and seller dashboard
 ├── sprints.js                      # Accounts, inquiries, photo uploads, reports and moderation
